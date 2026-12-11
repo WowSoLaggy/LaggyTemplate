@@ -21,7 +21,7 @@ The solution references sibling projects by relative path — they must exist at
 
 - `<repo_root>\LaggySdk\LaggySdk\LaggySdk.vcxproj` — utility library (event system, contracts, math, Win32 wrappers, `EntityId` registry). Headers included as `<LaggySdk/Foo.h>`.
 - `<repo_root>\LaggyDx\LaggyDx\LaggyDx.vcxproj` — DirectX 11 engine (`Dx::App`, renderers, GUI tree, resource controller, input). Headers included as `<LaggyDx/Foo.h>`.
-- `<repo_root>\DirectXTK\DirectXTK_Desktop_2022_Win10.vcxproj` — Microsoft's DirectXTK, consumed transitively via `LaggyDx`.
+- `<repo_root>\DirectXTK\DirectXTK_Desktop_2026.vcxproj` — Microsoft's DirectXTK, consumed transitively via `LaggyDx`.
 
 Both `LaggySdk` and `LaggyDx` have their own `CLAUDE.md` at `<repo_root>\LaggySdk\CLAUDE.md` and `<repo_root>\LaggyDx\CLAUDE.md`. Read those when working on engine internals.
 
@@ -32,7 +32,7 @@ Include paths come from `<app_name>/Laggy.props`: `$(SolutionDir)..\DirectXTK\In
 Build the solution with MSBuild (it pulls in the sibling projects automatically). The output is `<app_name>\bin\<app_name>.exe`. E.g.:
 
 ```powershell
-& "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\amd64\MSBuild.exe" `
+& "C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\amd64\MSBuild.exe" `
   <app_name>\<app_name>.sln /p:Configuration=Release /p:Platform=x64 /m
 ```
 
